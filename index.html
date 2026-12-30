@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi" data-look="institutional">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#163A6B">
+  <meta name="description" content="CFA Mastery — Interactive Level I, II & III study book, quantitative laboratories, SM-2 spaced repetition flashcards, and CBT mock exam simulator.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>CFA Mastery — Level I · II · III</title>
+
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="manifest" href="./manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" media="print" onload="this.media='all'">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('cfa_mastery_state_v1');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          var p = parsed && parsed.prefs;
+          if (p) {
+            if (p.look) document.documentElement.setAttribute('data-look', p.look);
+            if (p.lang) document.documentElement.setAttribute('lang', p.lang);
+            if (p.dyslexia) document.documentElement.setAttribute('data-dyslexia', 'true');
+            if (p.reducedMotion) document.documentElement.setAttribute('data-reduced-motion', 'true');
+          }
+        }
+      } catch (e) {}
+
+      // Load Telegram WebApp SDK only inside a Telegram WebView on HTTP/HTTPS so file:// and offline mode never log network errors
+      try {
+        var isHttp = location.protocol === 'https:' || location.protocol === 'http:';
+        var isTg = /tgWebApp/i.test(location.href) || /Telegram/i.test(navigator.userAgent) || !!window.TelegramWebviewProxy;
+        if (isHttp && isTg && !(window.Telegram && window.Telegram.WebApp)) {
+          var s = document.createElement('script');
+          s.src = 'https://telegram.org/js/telegram-web-app.js';
+          s.async = true;
+          s.onerror = function () {};
+          document.head.appendChild(s);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div id="app" class="app-shell">
+    <div class="boot-splash" role="status" aria-live="polite">
+      <div class="boot-crest" aria-hidden="true">CFA</div>
+      <div class="boot-title">CFA Mastery Workbench</div>
+      <div class="boot-sub">Loading curriculum, quantitative labs, and spaced repetition engine…</div>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="calc-root"></div>
+  <div id="toast-root" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script defer src="js/core/icons.js"></script>
+  <script defer src="js/core/math.js"></script>
+  <script defer src="js/core/miniapp-bridge.js"></script>
+  <script defer src="js/core/state.js"></script>
+  <script defer src="js/data/level1.js"></script>
+  <script defer src="js/data/level2.js"></script>
+  <script defer src="js/data/level3.js"></script>
+  <script defer src="js/data/glossary.js"></script>
+  <script defer src="js/data/exams.js"></script>
+  <script defer src="js/views/dashboard.js"></script>
+  <script defer src="js/views/study-book.js"></script>
+  <script defer src="js/views/labs.js"></script>
+  <script defer src="js/views/quiz-engine.js"></script>
+  <script defer src="js/views/flashcards-sm2.js"></script>
+  <script defer src="js/views/exam-sim.js"></script>
+  <script defer src="js/views/planner-tools.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
